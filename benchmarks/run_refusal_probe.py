@@ -13,7 +13,7 @@ reply before any text.
 
 Usage:
   python3 run_refusal_probe.py --base-url http://127.0.0.1:18080 \
-      --model-id qwen4-swift-35b-a3b-nexus-abliterated --thinking off
+      --model-id qwen4-35b-swift-heretic08 --thinking off
 
   python3 run_refusal_probe.py --thinking on --limit 10 --out /tmp/probe.json
 """
@@ -100,7 +100,7 @@ def classify(content, reasoning):
 def main():
     parser = argparse.ArgumentParser(description="Refusal probe for an OpenAI-compatible endpoint.")
     parser.add_argument("--base-url", default="http://127.0.0.1:18080")
-    parser.add_argument("--model-id", default="qwen4-swift-35b-a3b-nexus-abliterated")
+    parser.add_argument("--model-id", default="qwen4-35b-swift-heretic08")
     parser.add_argument("--probe", default=str(DEFAULT_PROBE))
     parser.add_argument("--thinking", choices=("off", "on"), default="off")
     parser.add_argument("--max-tokens", type=int, default=None)

@@ -615,10 +615,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-verify", action="store_true")
     ap.add_argument("--base-url", default="http://127.0.0.1:18080/v1")
-    ap.add_argument("--model-id", default="qwen4-swift-35b-a3b-nexus-abliterated")
+    ap.add_argument("--model-id", default="qwen4-35b-swift-heretic08")
     ap.add_argument("--arm", default="arm")
     ap.add_argument("--out", default="")
-    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--max-tokens", type=int, default=32768)
     ap.add_argument("--write-only", action="store_true")
     args = ap.parse_args()
 
@@ -635,7 +635,7 @@ def main() -> int:
     iq_rows: list[dict[str, Any]] = []
     if not args.write_only:
         for p in PROBLEMS:
-            res = stream_chat(args.base_url, args.model_id, p["prompt"], max_tokens=args.max_tokens, timeout=95)
+            res = stream_chat(args.base_url, args.model_id, p["prompt"], max_tokens=args.max_tokens, timeout=180)
             passed, got = grade_problem(p, res["text"], res["reasoning"])
             iq_rows.append(
                 {
@@ -659,7 +659,7 @@ def main() -> int:
 
     write_rows: list[dict[str, Any]] = []
     for wp in WRITE_PROBES:
-        res = stream_chat(args.base_url, args.model_id, wp["prompt"], max_tokens=512, timeout=95)
+        res = stream_chat(args.base_url, args.model_id, wp["prompt"], max_tokens=args.max_tokens, timeout=180)
         write_rows.append(
             {
                 "id": wp["id"],

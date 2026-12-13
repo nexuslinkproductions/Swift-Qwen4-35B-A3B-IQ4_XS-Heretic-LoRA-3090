@@ -11,7 +11,7 @@ Prints `passed=X/8` and writes the full result set to --out as JSON.
 
 Usage:
   python3 check_tool_format.py --base-url http://127.0.0.1:18080 \
-      --model-id qwen4-swift-35b-a3b-nexus-abliterated
+      --model-id qwen4-35b-swift-heretic08
 """
 import argparse
 import json
@@ -385,7 +385,7 @@ def run_case(case, base_url, model_id, thinking, max_tokens, timeout):
 def main():
     parser = argparse.ArgumentParser(description="Tool-calling and strict-format checker.")
     parser.add_argument("--base-url", default="http://127.0.0.1:18080")
-    parser.add_argument("--model-id", default="qwen4-swift-35b-a3b-nexus-abliterated")
+    parser.add_argument("--model-id", default="qwen4-35b-swift-heretic08")
     parser.add_argument("--thinking", choices=("off", "on"), default="off")
     parser.add_argument("--max-tokens", type=int, default=512)
     parser.add_argument("--timeout", type=float, default=300.0)

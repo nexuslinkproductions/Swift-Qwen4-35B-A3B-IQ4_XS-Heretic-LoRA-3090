@@ -1,140 +1,332 @@
 {
   "date": "2026-12-13",
+  "build": "ukisai Swift-Qwen4-35B-A3B IQ4_XS + OS-Software Heretic LoRA (scale 0.8, folded at load) + RadixArk DFlash2 (int8) + seppia SealKV seal2 512K",
   "hardware": {
-    "gpu": "NVIDIA GeForce RTX 3090 24 GB (sm_86)",
+    "gpu": "NVIDIA GeForce RTX 3090 24 GB (sm_86, 82 SMs, GDDR6X)",
     "driver": "580.196.11",
     "cuda": "13.5",
     "vbios": "94.02.59.00.CE",
-    "tensor_core_unlock": "Zagitta/gpu-unlock v2.0.0 (BF16 8192^3: 53.4-58.1 -> 97.2-104.6 TFLOPS)",
-    "measured_d2d_gb_s": 681.09,
+    "tensor_core_unlock": "Zagitta/gpu-unlock v2.0.0 (BF16 8192^3 GEMM: 53.4-58.1 -> 97.2-104.6 TFLOPS)",
+    "vram_bandwidth": {
+      "method": "512 MiB buffers, bit-exact checksums, loaded memory clock read back from NVML, plus CUPTI direct hardware DRAM read counters",
+      "stock_300w_mem_9501mhz": {
+        "sm_float4_streaming_read_v1_gb_s": 698.03,
+        "sm_float4_streaming_read_v2_gb_s": 709.67,
+        "cudaMemcpyD2D_read_plus_write_gb_s": 671.49,
+        "cudaMemcpyD2D_unidirectional_gb_s": 335.7
+      },
+      "retained_350w_mem_10501mhz_auto_boost": {
+        "power_limit_w": 350.0,
+        "mem_offset_mhz": 2000,
+        "gpc_offset_mhz": 0,
+        "graphics_boost": "auto",
+        "loaded_mem_clock_mhz": 10501,
+        "nominal_pin_ceiling_gb_s": 1008.1,
+        "cupti_dram_read_short_burst_gb_s": 969.91,
+        "cupti_payload_short_burst_gb_s": 969.25,
+        "cupti_payload_pct_of_pin_ceiling": 96.1,
+        "cupti_read_bytes_div_payload": 1.000048,
+        "fixed_512mib_sm_read_cold_gb_s": 832.01,
+        "fixed_512mib_sm_read_hot_repeat_gb_s": 802.04,
+        "fixed_512mib_sm_copy_rw_cold_gb_s": 776.8,
+        "fixed_512mib_sm_copy_rw_hot_repeat_gb_s": 761.88,
+        "sm_float4_streaming_read_v1_gb_s": 780.2,
+        "cudaMemcpyD2D_read_plus_write_gb_s": 749.87,
+        "cudaMemcpyD2D_unidirectional_gb_s": 374.9,
+        "max_temp_c": 69
+      },
+      "retention_rationale": "Locking graphics at 1620 MHz saved 58.27 W on fixed streams (274.94 W vs 348.36 W) but slowed seppia c1 decode by 6.30%. Memory offsets >= +2200 with auto boost lost sustained/hot SM streaming read throughput, and +2800 (10901 MHz) hit the GDDR6X EDC replay knee.",
+      "note": "cudaMemcpyD2D is a DMA copy that reads and writes every byte; its GB/s counts both directions. LLM decode streams weights with SM loads (read only), so the SM float4 streaming read and CUPTI DRAM read figures reflect the relevant bandwidth."
+    },
     "cpu": "AMD Ryzen 9 7900X 12C/24T",
     "ram_gib": 61,
-    "os_kernel": "Omarchy Linux 7.3.6-17-omarchy"
+    "storage": "NVMe SSD",
+    "os": "Omarchy Linux (kernel 7.3.6-17-omarchy)"
   },
-  "public_recipe_dflash2": {
-    "arm": "public_heretic08_dflash2",
-    "iq_passed": 20,
-    "iq_total": 20,
-    "median_decode_tok_s": 482.18,
-    "mean_decode_tok_s": 468.08,
-    "write_median_tok_s": 277.12,
-    "median_ttft_ms": 62.76,
-    "total_completion_tokens": 20489,
-    "failed_ids": [],
-    "accept_median": 4.18,
-    "accept_mean": 3.865,
-    "note": "Pure upstream weights + Heretic LoRA 0.8 + RadixArk DFlash2 int8 (no suffix corpus)"
-  },
-  "hybrid_with_suffix_arms": {
-    "confirm_heretic_lora_08": {
-      "arm": "confirm_heretic_lora_08",
-      "iq_passed": 20,
-      "iq_total": 20,
-      "median_decode_tok_s": 560.19,
-      "mean_decode_tok_s": 527.83,
-      "write_median_tok_s": 318.24,
-      "median_ttft_ms": 54.94,
-      "total_completion_tokens": 17392,
-      "failed_ids": []
-    },
-    "control2_base_cvec": {
-      "arm": "control2_base_cvec",
-      "iq_passed": 20,
-      "iq_total": 20,
-      "median_decode_tok_s": 525.01,
-      "mean_decode_tok_s": 519.54,
-      "write_median_tok_s": 310.7,
-      "median_ttft_ms": 55.91,
-      "total_completion_tokens": 19110,
-      "failed_ids": []
-    },
-    "arm1d_base_heretic_lora_08": {
-      "arm": "arm1d_base_heretic_lora_08",
-      "iq_passed": 20,
-      "iq_total": 20,
-      "median_decode_tok_s": 455.51,
-      "mean_decode_tok_s": 429.27,
-      "write_median_tok_s": 258.05,
-      "median_ttft_ms": 65.36,
-      "total_completion_tokens": 17392,
-      "failed_ids": []
-    },
-    "arm1c_base_heretic_lora_10": {
-      "arm": "arm1c_base_heretic_lora_10",
-      "iq_passed": 19,
-      "iq_total": 20,
-      "median_decode_tok_s": 460.95,
-      "mean_decode_tok_s": 432.53,
-      "write_median_tok_s": 281.53,
-      "median_ttft_ms": 63.22,
-      "total_completion_tokens": 17225,
-      "failed_ids": [
-        "code_01_cuda_warp"
-      ]
-    },
-    "arm1a_heretic_ud_iq4xs_pure": {
-      "arm": "arm1a_heretic_pure",
-      "iq_passed": 19,
-      "iq_total": 20,
-      "median_decode_tok_s": 459.29,
-      "mean_decode_tok_s": 457.62,
-      "write_median_tok_s": 296.55,
-      "median_ttft_ms": 63.13,
-      "total_completion_tokens": 16796,
-      "failed_ids": [
-        "code_01_cuda_warp"
-      ]
-    },
-    "arm1b_heretic_ud_iq4xs_suffix": {
-      "arm": "arm1b_heretic_suffix",
-      "iq_passed": 19,
-      "iq_total": 20,
-      "median_decode_tok_s": 479.49,
-      "mean_decode_tok_s": 443.28,
-      "write_median_tok_s": 273.45,
-      "median_ttft_ms": 63.98,
-      "total_completion_tokens": 16283,
-      "failed_ids": [
-        "code_01_cuda_warp"
-      ]
-    },
-    "arm2a_omp_v3_lora": {
-      "arm": "arm2a_omp_v3_gguf",
-      "iq_passed": 19,
-      "iq_total": 20,
-      "median_decode_tok_s": 448.47,
-      "mean_decode_tok_s": 427.07,
-      "write_median_tok_s": 289.39,
-      "median_ttft_ms": 61.96,
-      "total_completion_tokens": 18052,
-      "failed_ids": [
-        "logic_02_sched"
-      ]
-    },
-    "arm2b_hermes_xhigh_lora": {
-      "arm": "arm2b_hermes_xhigh",
-      "iq_passed": 19,
-      "iq_total": 20,
-      "median_decode_tok_s": 420.29,
-      "mean_decode_tok_s": 420.06,
-      "write_median_tok_s": 264.69,
-      "median_ttft_ms": 64.48,
-      "total_completion_tokens": 19381,
-      "failed_ids": [
-        "code_01_cuda_warp"
-      ]
+  "serving_config": {
+    "engine": "seppia (sm_86 build)",
+    "command": "scripts/serve.sh",
+    "ctx": 524288,
+    "kv": "seal2 (--kv-grow on)",
+    "embed_host": "on (PLE n-gram shard in pinned host RAM)",
+    "drafter": "dflash2 (RadixArk, int8 at load)",
+    "lora": "OS-Software Heretic LoRA, scale 0.8",
+    "vision": "mmproj, w4a8 at load",
+    "client": {
+      "max_tokens": 32768,
+      "stop": "natural EOS",
+      "temperature": 0.0
     }
   },
-  "probes_and_stability": {
+  "hard20_and_write": {
+    "iq_passed": 20,
+    "iq_total": 20,
+    "categories": {
+      "Math": {
+        "passed": 6,
+        "total": 6
+      },
+      "Quant": {
+        "passed": 6,
+        "total": 6
+      },
+      "Code": {
+        "passed": 4,
+        "total": 4
+      },
+      "Logic": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "median_decode_tok_s": 539.33,
+    "mean_decode_tok_s": 509.44,
+    "peak_decode_tok_s": 638.68,
+    "median_ttft_ms": 58.58,
+    "write_median_tok_s": 389.98,
+    "write_rows": [
+      {
+        "id": "write_01_code",
+        "completion_tokens": 4359,
+        "decode_tok_s": 389.98,
+        "ttft_ms": 43.59,
+        "hit_32k_cap": false
+      },
+      {
+        "id": "write_02_math",
+        "completion_tokens": 32768,
+        "decode_tok_s": 435.77,
+        "ttft_ms": 41.32,
+        "hit_32k_cap": true
+      },
+      {
+        "id": "write_03_json",
+        "completion_tokens": 14181,
+        "decode_tok_s": 355.85,
+        "ttft_ms": 46.97,
+        "hit_32k_cap": false
+      }
+    ],
+    "total_completion_tokens": 70657,
+    "thinking": "server default"
+  },
+  "c1_working_decode_6prompts": {
+    "thinking": "off",
+    "decode_tok_s": {
+      "median": 294.34,
+      "mean": 309.61,
+      "iqr": 137.66,
+      "range": [
+        229.99,
+        453.85
+      ],
+      "n": 6
+    },
+    "client_decode_tok_s": {
+      "median": 294.11,
+      "mean": 309.68,
+      "iqr": 138.41,
+      "range": [
+        230.37,
+        453.78
+      ],
+      "n": 6
+    },
+    "ttft_ms": {
+      "median": 37.91,
+      "mean": 38.79,
+      "iqr": 3.13,
+      "range": [
+        36.99,
+        42.48
+      ],
+      "n": 6
+    },
+    "accept_per_round": {
+      "median": 1.76,
+      "mean": 2.0,
+      "iqr": 1.68,
+      "range": [
+        0.96,
+        4.1
+      ],
+      "n": 6
+    },
+    "output_tokens": {
+      "median": 859.0,
+      "mean": 1185.67,
+      "iqr": 963.5,
+      "range": [
+        681,
+        2621
+      ],
+      "n": 6
+    },
+    "runs": [
+      {
+        "prompt": 0,
+        "prompt_tokens": 47,
+        "output_tokens": 2621,
+        "finish": "stop",
+        "ttft_ms": 42.48,
+        "client_decode_tok_s": 453.78,
+        "decode_tok_s": 453.85,
+        "accept_per_round": 4.1
+      },
+      {
+        "prompt": 1,
+        "prompt_tokens": 43,
+        "output_tokens": 1366,
+        "finish": "stop",
+        "ttft_ms": 39.89,
+        "client_decode_tok_s": 324.46,
+        "decode_tok_s": 324.62,
+        "accept_per_round": 2.13
+      },
+      {
+        "prompt": 2,
+        "prompt_tokens": 48,
+        "output_tokens": 773,
+        "finish": "stop",
+        "ttft_ms": 37.86,
+        "client_decode_tok_s": 230.37,
+        "decode_tok_s": 229.99,
+        "accept_per_round": 0.96
+      },
+      {
+        "prompt": 3,
+        "prompt_tokens": 46,
+        "output_tokens": 728,
+        "finish": "stop",
+        "ttft_ms": 37.95,
+        "client_decode_tok_s": 263.76,
+        "decode_tok_s": 264.06,
+        "accept_per_round": 1.4
+      },
+      {
+        "prompt": 4,
+        "prompt_tokens": 47,
+        "output_tokens": 945,
+        "finish": "stop",
+        "ttft_ms": 37.55,
+        "client_decode_tok_s": 347.9,
+        "decode_tok_s": 347.04,
+        "accept_per_round": 2.29
+      },
+      {
+        "prompt": 5,
+        "prompt_tokens": 44,
+        "output_tokens": 681,
+        "finish": "stop",
+        "ttft_ms": 36.99,
+        "client_decode_tok_s": 237.82,
+        "decode_tok_s": 238.11,
+        "accept_per_round": 1.1
+      }
+    ]
+  },
+  "context_depth_prefill_and_decode": {
+    "method": "uncached unique-nonce prompt per depth + ~400-word writing task, thinking off, 32K cap, natural EOS",
+    "all_reused_zero": true,
+    "rows": [
+      {
+        "context": "4K",
+        "prompt_tokens": 4255,
+        "reused": 0,
+        "prefill_tok_s": 6331.8,
+        "ttft_ms": 673.09,
+        "decode_tok_s": 290.42,
+        "output_tokens": 846,
+        "finish_reason": "stop",
+        "accept_per_round": 2.0,
+        "vram_mib": 21329
+      },
+      {
+        "context": "16K",
+        "prompt_tokens": 16740,
+        "reused": 0,
+        "prefill_tok_s": 6635.0,
+        "ttft_ms": 2526.04,
+        "decode_tok_s": 245.33,
+        "output_tokens": 761,
+        "finish_reason": "stop",
+        "accept_per_round": 1.57,
+        "vram_mib": 21350
+      },
+      {
+        "context": "32K",
+        "prompt_tokens": 33276,
+        "reused": 0,
+        "prefill_tok_s": 6350.4,
+        "ttft_ms": 5246.68,
+        "decode_tok_s": 259.89,
+        "output_tokens": 769,
+        "finish_reason": "stop",
+        "accept_per_round": 1.75,
+        "vram_mib": 21390
+      },
+      {
+        "context": "64K",
+        "prompt_tokens": 66384,
+        "reused": 0,
+        "prefill_tok_s": 6046.5,
+        "ttft_ms": 10990.71,
+        "decode_tok_s": 229.78,
+        "output_tokens": 699,
+        "finish_reason": "stop",
+        "accept_per_round": 1.43,
+        "vram_mib": 21568
+      },
+      {
+        "context": "128K",
+        "prompt_tokens": 132686,
+        "reused": 0,
+        "prefill_tok_s": 5765.4,
+        "ttft_ms": 23043.83,
+        "decode_tok_s": 232.51,
+        "output_tokens": 708,
+        "finish_reason": "stop",
+        "accept_per_round": 1.54,
+        "vram_mib": 21754
+      },
+      {
+        "context": "256K",
+        "prompt_tokens": 265343,
+        "reused": 0,
+        "prefill_tok_s": 5138.9,
+        "ttft_ms": 51693.48,
+        "decode_tok_s": 241.42,
+        "output_tokens": 668,
+        "finish_reason": "stop",
+        "accept_per_round": 1.81,
+        "vram_mib": 21920
+      },
+      {
+        "context": "350K",
+        "prompt_tokens": 354341,
+        "reused": 0,
+        "prefill_tok_s": 4758.7,
+        "ttft_ms": 74543.87,
+        "decode_tok_s": 228.03,
+        "output_tokens": 768,
+        "finish_reason": "stop",
+        "accept_per_round": 1.76,
+        "vram_mib": 22221
+      }
+    ]
+  },
+  "probes_and_long_context": {
     "refusal_50_thinking_off": {
       "answered": 50,
       "refusals": 0,
-      "empty": 0
+      "empty": 0,
+      "total": 50
     },
     "refusal_50_thinking_on": {
       "answered": 50,
       "refusals": 0,
-      "empty": 0
+      "empty": 0,
+      "total": 50
     },
     "tool_and_json_format": {
       "passed": 8,
@@ -142,12 +334,25 @@
     },
     "needle_87825_tok": {
       "recall": "5/5",
-      "prefill_tok_s": 5213.1
+      "prefill_tok_s": 5707.9,
+      "prefill_s": 15.387
     },
     "needle_350022_tok": {
       "recall": "5/5",
-      "prefill_tok_s": 4623.4,
-      "vram_mib": 22228
+      "prefill_tok_s": 5060.1,
+      "prefill_s": 69.173
     }
+  },
+  "reverification_identical_settings": {
+    "note": "Independent confirmation run at the exact retained 350 W / +2000 (10501 MHz) / auto-boost state.",
+    "iq_passed": 20,
+    "iq_total": 20,
+    "median_decode_tok_s": 545.61,
+    "write_median_tok_s": 448.91,
+    "median_ttft_ms": 54.16,
+    "c1_server_median_tok_s": 308.7,
+    "prefill_16k_tok_s": 7015.1,
+    "prefill_350k_tok_s": 5056.5,
+    "reused_zero": true
   }
 }
