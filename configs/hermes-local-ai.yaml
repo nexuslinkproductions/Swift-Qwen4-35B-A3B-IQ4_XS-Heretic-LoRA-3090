@@ -1,0 +1,13 @@
+providers:
+  local-ai:
+    name: local-ai
+    api_mode: openai
+    base_url: http://127.0.0.1:18080/v1
+    api_key: dummy-not-needed
+    discover_models: false
+    model: qwen4-35b-swift-heretic08
+    request_timeout_seconds: 900
+    stale_timeout_seconds: 900
+    models:
+      qwen4-35b-swift-heretic08:
+        context_length: 524288

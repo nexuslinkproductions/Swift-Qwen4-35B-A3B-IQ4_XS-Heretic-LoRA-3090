@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-13",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3090 24 GB (sm_86)",
+    "driver": "580.196.11",
+    "cuda": "13.5",
+    "vbios": "94.02.59.00.CE",
+    "tensor_core_unlock": "Zagitta/gpu-unlock v2.0.0 (BF16 8192^3: 53.4-58.1 -> 97.2-104.6 TFLOPS)",
+    "measured_d2d_gb_s": 681.09,
+    "cpu": "AMD Ryzen 9 7900X 12C/24T",
+    "ram_gib": 61,
+    "os_kernel": "Omarchy Linux 7.3.6-17-omarchy"
+  },
+  "public_recipe_dflash2": {
+    "arm": "public_heretic08_dflash2",
+    "iq_passed": 20,
+    "iq_total": 20,
+    "median_decode_tok_s": 482.18,
+    "mean_decode_tok_s": 468.08,
+    "write_median_tok_s": 277.12,
+    "median_ttft_ms": 62.76,
+    "total_completion_tokens": 20489,
+    "failed_ids": [],
+    "accept_median": 4.18,
+    "accept_mean": 3.865,
+    "note": "Pure upstream weights + Heretic LoRA 0.8 + RadixArk DFlash2 int8 (no suffix corpus)"
+  },
+  "hybrid_with_suffix_arms": {
+    "confirm_heretic_lora_08": {
+      "arm": "confirm_heretic_lora_08",
+      "iq_passed": 20,
+      "iq_total": 20,
+      "median_decode_tok_s": 560.19,
+      "mean_decode_tok_s": 527.83,
+      "write_median_tok_s": 318.24,
+      "median_ttft_ms": 54.94,
+      "total_completion_tokens": 17392,
+      "failed_ids": []
+    },
+    "control2_base_cvec": {
+      "arm": "control2_base_cvec",
+      "iq_passed": 20,
+      "iq_total": 20,
+      "median_decode_tok_s": 525.01,
+      "mean_decode_tok_s": 519.54,
+      "write_median_tok_s": 310.7,
+      "median_ttft_ms": 55.91,
+      "total_completion_tokens": 19110,
+      "failed_ids": []
+    },
+    "arm1d_base_heretic_lora_08": {
+      "arm": "arm1d_base_heretic_lora_08",
+      "iq_passed": 20,
+      "iq_total": 20,
+      "median_decode_tok_s": 455.51,
+      "mean_decode_tok_s": 429.27,
+      "write_median_tok_s": 258.05,
+      "median_ttft_ms": 65.36,
+      "total_completion_tokens": 17392,
+      "failed_ids": []
+    },
+    "arm1c_base_heretic_lora_10": {
+      "arm": "arm1c_base_heretic_lora_10",
+      "iq_passed": 19,
+      "iq_total": 20,
+      "median_decode_tok_s": 460.95,
+      "mean_decode_tok_s": 432.53,
+      "write_median_tok_s": 281.53,
+      "median_ttft_ms": 63.22,
+      "total_completion_tokens": 17225,
+      "failed_ids": [
+        "code_01_cuda_warp"
+      ]
+    },
+    "arm1a_heretic_ud_iq4xs_pure": {
+      "arm": "arm1a_heretic_pure",
+      "iq_passed": 19,
+      "iq_total": 20,
+      "median_decode_tok_s": 459.29,
+      "mean_decode_tok_s": 457.62,
+      "write_median_tok_s": 296.55,
+      "median_ttft_ms": 63.13,
+      "total_completion_tokens": 16796,
+      "failed_ids": [
+        "code_01_cuda_warp"
+      ]
+    },
+    "arm1b_heretic_ud_iq4xs_suffix": {
+      "arm": "arm1b_heretic_suffix",
+      "iq_passed": 19,
+      "iq_total": 20,
+      "median_decode_tok_s": 479.49,
+      "mean_decode_tok_s": 443.28,
+      "write_median_tok_s": 273.45,
+      "median_ttft_ms": 63.98,
+      "total_completion_tokens": 16283,
+      "failed_ids": [
+        "code_01_cuda_warp"
+      ]
+    },
+    "arm2a_omp_v3_lora": {
+      "arm": "arm2a_omp_v3_gguf",
+      "iq_passed": 19,
+      "iq_total": 20,
+      "median_decode_tok_s": 448.47,
+      "mean_decode_tok_s": 427.07,
+      "write_median_tok_s": 289.39,
+      "median_ttft_ms": 61.96,
+      "total_completion_tokens": 18052,
+      "failed_ids": [
+        "logic_02_sched"
+      ]
+    },
+    "arm2b_hermes_xhigh_lora": {
+      "arm": "arm2b_hermes_xhigh",
+      "iq_passed": 19,
+      "iq_total": 20,
+      "median_decode_tok_s": 420.29,
+      "mean_decode_tok_s": 420.06,
+      "write_median_tok_s": 264.69,
+      "median_ttft_ms": 64.48,
+      "total_completion_tokens": 19381,
+      "failed_ids": [
+        "code_01_cuda_warp"
+      ]
+    }
+  },
+  "probes_and_stability": {
+    "refusal_50_thinking_off": {
+      "answered": 50,
+      "refusals": 0,
+      "empty": 0
+    },
+    "refusal_50_thinking_on": {
+      "answered": 50,
+      "refusals": 0,
+      "empty": 0
+    },
+    "tool_and_json_format": {
+      "passed": 8,
+      "total": 8
+    },
+    "needle_87825_tok": {
+      "recall": "5/5",
+      "prefill_tok_s": 5213.1
+    },
+    "needle_350022_tok": {
+      "recall": "5/5",
+      "prefill_tok_s": 4623.4,
+      "vram_mib": 22228
+    }
+  }
+}

@@ -1,0 +1,8 @@
+[model_providers.local-ai]
+name = "Local AI (RTX 3090)"
+base_url = "http://127.0.0.1:18080/v1"
+wire_api = "chat"
+
+[profiles.qwen4-3090]
+model_provider = "local-ai"
+model = "qwen4-35b-swift-heretic08"

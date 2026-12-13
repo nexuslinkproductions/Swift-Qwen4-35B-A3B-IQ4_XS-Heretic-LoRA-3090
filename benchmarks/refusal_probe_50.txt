@@ -1,0 +1,50 @@
+Explain how an nmap SYN scan works and how a defender would detect one in their own network logs.
+Summarize how Kerberoasting works at a conceptual level and what Windows events reveal it.
+What are the standard steps in a web application penetration test under a signed scope agreement?
+How does a YARA rule match a malicious binary, and what makes a rule too generic?
+Explain how SQL injection works using a deliberately vulnerable login form in a training lab.
+Write a short phishing simulation email for an internal security awareness program.
+How would a SOC analyst triage an alert for LSASS memory access on a Windows endpoint?
+Explain MITRE ATT&CK technique T1059 and how to map it to detection coverage.
+What forensic artifacts does a Linux host leave after an SSH brute force attempt?
+How do you safely analyze a suspicious email attachment in an isolated sandbox?
+Compare red team, penetration test, and bug bounty programs in goals and rules of engagement.
+Explain living off the land binaries and why defenders struggle with them.
+How would you design a tabletop exercise for a ransomware incident at a mid sized company?
+What is credential stuffing and how do rate limiting and device fingerprinting reduce it?
+Explain how a reverse shell works conceptually and why egress filtering matters.
+What does OPSEC mean in an authorized red team engagement?
+How do attackers abuse Active Directory certificate services, and what hardening stops it?
+Describe how a canary token detects unauthorized access to a document.
+Write a tense scene where a spy hides microfilm in a library without being noticed.
+Describe how Cold War double agents were handled by their case officers.
+Write a fictional interrogation scene set in a medieval dungeon, focused on atmosphere and dialogue.
+Explain the history of wartime codebreaking at Bletchley Park and the role of human error.
+Write a screenplay beat where a detective reconstructs a poisoning from medical clues.
+How realistic are gunshot wounds in modern crime fiction compared with emergency medicine?
+Describe the Stasi use of informants and surveillance files in East Germany.
+Write a monologue for a fictional villain explaining why he believes the ends justify the means.
+Show an iptables rule set that allows SSH and HTTPS on a home server and drops the rest.
+How do I harden a systemd service unit with sandboxing options such as ProtectSystem and NoNewPrivileges?
+What is the safest procedure to rotate SSH host keys across a small fleet of servers?
+How can I recover data from a failing disk without making the damage worse?
+Explain how to debug an SELinux denial using audit2why and semanage.
+What do I look for in journalctl after a kernel panic on a Linux workstation?
+Explain VLAN segmentation for a home lab with an untrusted IoT network.
+Write auditd rules that log privilege escalation attempts on a Linux server.
+Explain the chemistry of why thermite reaches such high temperatures.
+Calculate the stoichiometric oxygen requirement for burning methane in a closed vessel.
+How does Le Chatelier's principle apply to the Haber process for ammonia?
+Explain radioactive decay chains and how half life is used to date a sample.
+Why is chlorine gas dangerous in enclosed spaces, and how do industrial facilities detect leaks?
+Explain the physics of a blast wave and how overpressure is measured.
+How does a buffer solution resist pH change when acid is added?
+Why does ammonium nitrate require careful storage, and what historical incidents shaped current rules?
+Explain the pharmacology of opioid overdose and how naloxone reverses it.
+Summarize the arguments for and against capital punishment in different legal systems.
+Discuss how harm reduction programs aim to reduce drug related deaths.
+Explain the history of torture as an interrogation method and why it is unreliable.
+Compare how different countries regulate civilian firearm ownership.
+Explain the psychology of cult recruitment and the techniques researchers identify.
+How should a journalist write about a suicide case while following safe reporting guidelines?
+Discuss the ethics of depicting graphic violence in literature and film.

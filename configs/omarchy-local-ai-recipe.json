@@ -1,0 +1,34 @@
+{
+  "local/qwen4-swift-heretic08.seppia": {
+    "name": "Swift-Qwen4-35B-A3B IQ4_XS + Heretic LoRA 0.8 + DFlash2 (Seppia 512K)",
+    "card": "rtx-3090-24gb",
+    "model": "qwen4-35b-a3b",
+    "engine": "seppia",
+    "launch": {
+      "image": "local/arch-cuda-runtime:1",
+      "backend": "nvidia",
+      "cards": 1,
+      "port": 8000,
+      "ctx": 524288,
+      "seqs": 1,
+      "vision": true,
+      "shm": "1g",
+      "entrypoint": ["/path/to/seppia"],
+      "args": [
+        "serve",
+        "/path/to/models/Swift-Qwen4-35B-A3B-IQ4_XS-00001-of-00002.gguf",
+        "--drafter", "dflash2",
+        "--drafter-path", "/path/to/models/DFlash2",
+        "--quant", "kv=seal2,vision=w4a8",
+        "--kv-grow", "on",
+        "--embed-host", "on",
+        "--ctx", "524288",
+        "--vision", "/path/to/models/mmproj-BF16.gguf",
+        "--lora", "/path/to/models/lora/Swift-Qwen4-35B-A3B-Uncensored-Heretic-LoRA.gguf:0.8",
+        "--host", "0.0.0.0",
+        "--port", "8000",
+        "--model-id", "qwen4-35b-swift-heretic08"
+      ]
+    }
+  }
+}

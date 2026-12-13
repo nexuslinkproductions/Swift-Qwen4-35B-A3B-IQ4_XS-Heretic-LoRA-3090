@@ -1,0 +1,13 @@
+providers:
+  local-ai:
+    baseUrl: http://127.0.0.1:18080/v1
+    api: openai-completions
+    apiKey: local
+    models:
+      - id: qwen4-35b-swift-heretic08
+        name: Swift-Qwen4-35B-A3B IQ4_XS + Heretic LoRA 0.8 (RTX 3090, Seppia 512K)
+        reasoning: true
+        input: [text, image]
+        contextWindow: 524288
+        maxTokens: 32768
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
