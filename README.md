@@ -1,6 +1,6 @@
 # Swift-Qwen4-35B-A3B · IQ4_XS + Heretic LoRA 0.8 · RTX 3090
 
-Hi, I am Marcel ([@_nexuslink](https://x.com/_nexuslink) on X). This is my first local inference build, pieced together from the work of some of the greatest local AI enthusiasts and builders out there with my own tuning and touch on top.
+Running a 35B reasoning model at 500+ tok/s with half a million tokens of context on a single six-year-old RTX 3090 should not work, yet here we are. This is my first public local inference build. Every core component comes from brilliant builders across the open-source local AI community, and I spent the past few days dialing in the LoRA scale, pushing the 3090's memory bus to its real ceiling, and benchmarking the full stack end to end so anyone with a 24 GB card can run it out of the box. Say hi or follow the next builds on X at [@_nexuslink](https://x.com/_nexuslink).
 
 **20/20 on Hard-20 IQ, 0/50 refusals with thinking off and on, 8/8 tool calls, 5/5 needle recall at 350K tokens.**
 **539.3 tok/s median decode on Hard-20, 390.0 tok/s sustained write median (355.9 to 435.8 tok/s; 448.9 tok/s confirm), 294.3 tok/s general writing (`c1`), and 4,656 to 6,635 tok/s prefill from 4K to 512K tokens, served at 512K context with a 32K output budget and natural EOS.**
@@ -88,8 +88,8 @@ SEPPIA_BIN=/path/to/seppia ./scripts/serve.sh
 
 The server listens on `127.0.0.1:18080` with an OpenAI-compatible API (model id `qwen4-35b-swift-heretic08`). Client configs for `omp`, `pi`, `opencode`, `codex`, `hermes` and Omarchy Local AI are in [configs/](configs/).
 
-## Support future builds
+## Support the work
 
-I am looking for donations and sponsorships so I can keep diving deep into building and tuning open local AI setups, giving the community and everyday users real local performance and control back. Follow progress or reach out for sponsorships on X at [@_nexuslink](https://x.com/_nexuslink).
+Frontier AI should not live solely behind rate-limited APIs and cloud subscriptions. Putting fast, uncensored, genuinely capable intelligence on hardware regular people own takes long nights, pushed hardware, and relentless benchmarking. If this build earned a spot on your rig and you want to back deeper local AI research, hardware tuning, and more open community builds, donations and sponsorships directly fund the time and silicon to keep going. Reach out on X at [@_nexuslink](https://x.com/_nexuslink) to sponsor a build or collaborate.
 
 Scripts and docs here are [Apache-2.0](LICENSE); the weights and binaries keep the licenses listed above.
