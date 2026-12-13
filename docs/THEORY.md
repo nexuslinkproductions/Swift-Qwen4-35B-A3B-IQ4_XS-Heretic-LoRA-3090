@@ -61,7 +61,7 @@ Why `350 W / +2000 (10501 MHz) / gpc 0 / auto boost` was retained:
 bytes_per_token = 256 (head_dim) * 2 (kv_heads) * 2.40625 / 8 * 2 (K and V) * 11 (layers) = 3,388 B
 ```
 
-That is about 1.78 GB at 524,288 tokens, allocated as the context grows (`--kv-grow on`). Total VRAM in use goes from `21,329 MiB` at `4K` prompt tokens to `22,221 MiB` at `354,341` prompt tokens, leaving `~2.3 GiB` headroom on a 24 GiB card.
+That is about 1.78 GB at 524,288 tokens, allocated as the context grows (`--kv-grow on`). Total VRAM in use goes from `21,329 MiB` at `4K` prompt tokens to `22,221 MiB` at `354,341` prompt tokens and `22,758 MiB` at `514,058` prompt tokens (with 859 generated tokens), leaving `1.8 GiB` headroom at full `512K` context on a 24 GiB card.
 
 ## Decode roofline
 
@@ -84,14 +84,15 @@ So `bytes_per_round = 6.18 GB + 3,388 B x context`, and the roofline ceiling aga
 | 128K | 132,686 | 6.63 GB | 1.54 | 307.3 tok/s | 232.5 tok/s | 76% |
 | 256K | 265,343 | 7.08 GB | 1.81 | 318.4 tok/s | 241.4 tok/s | 76% |
 | 350K | 354,341 | 7.38 GB | 1.76 | 299.9 tok/s | 228.0 tok/s | 76% |
+| 512K | 514,058 | 7.92 GB | 2.07 | 310.8 tok/s | 247.0 tok/s | 79% |
 
-Decode holds `74%` to `76%` of the sustained hot SM-read ceiling across every depth (host PLE gather, draft proposal, dequantisation and verify overhead make up the remaining gap). The depth penalty is small because the 30 Gated DeltaNet blocks keep a fixed-size state and `seal2` KV adds only `1.2 GB` per round even at `354K`. The rest of the variation is acceptance: structured reasoning such as Hard-20 math and code (`539.3 tok/s` median) lets DFlash2 land more tokens per round than free prose (`228` to `290 tok/s`).
+Decode holds `74%` to `79%` of the sustained hot SM-read ceiling across every depth (host PLE gather, draft proposal, dequantisation and verify overhead make up the remaining gap). The depth penalty is small because the 30 Gated DeltaNet blocks keep a fixed-size state and `seal2` KV adds only `1.74 GB` per round even at `514K`. The rest of the variation is acceptance: structured reasoning such as Hard-20 math and code (`539.3 tok/s` median) lets DFlash2 land more tokens per round than free prose (`228` to `290 tok/s`).
 
 ## Prefill roofline
 
 Prefill is compute bound. With about 3B active parameters per token, the linear layers cost roughly 6 GFLOP per token, so `6,635 tok/s` at `16K` is about 40 TFLOPS of useful work on unlocked tensor cores (`97.2` to `104.6 TFLOPS` BF16 peak, with `IQ4_XS` dequantisation on the way).
 
-Dense causal attention over the 11 full-attention layers would add `4 x context/2 x 16 heads x 256 x 11` FLOPs per token: about 32 GFLOP per token at `354K`, five times the linear cost. Actual prefill falls only `28%` from `16K` to `354K`:
+Dense causal attention over the 11 full-attention layers would add `4 x context/2 x 16 heads x 256 x 11` FLOPs per token: about 32 GFLOP per token at `354K` and 46 GFLOP at `514K`. Actual prefill falls only `30%` from `16K` to `514K`:
 
 | Context | Prompt tokens | Prefill | TTFT |
 |---:|---:|---:|---:|
@@ -102,5 +103,6 @@ Dense causal attention over the 11 full-attention layers would add `4 x context/
 | 128K | 132,686 | 5,765 tok/s | 23.04 s |
 | 256K | 265,343 | 5,139 tok/s | 51.69 s |
 | 350K | 354,341 | 4,759 tok/s | 74.54 s |
+| 512K | 514,058 | 4,656 tok/s | 110.52 s |
 
 That matches `seppia`'s sparse key selection on the full-attention layers: long-context prefill scales far better than dense attention while keeping `5/5` needle recall at `350,022` tokens.

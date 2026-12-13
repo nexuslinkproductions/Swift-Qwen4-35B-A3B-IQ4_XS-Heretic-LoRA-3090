@@ -1,8 +1,10 @@
 # Swift-Qwen4-35B-A3B · IQ4_XS + Heretic LoRA 0.8 · RTX 3090
 
+Hi, I am Marcel ([@_nexuslink](https://x.com/_nexuslink) on X). This is my first local inference build, pieced together from the work of some of the greatest local AI enthusiasts and builders out there with my own tuning and touch on top.
+
 **20/20 on Hard-20 IQ, 0/50 refusals with thinking off and on, 8/8 tool calls, 5/5 needle recall at 350K tokens.**
-**539.3 tok/s median decode on Hard-20, 390.0 tok/s sustained write median (355.9 to 435.8 tok/s; 448.9 tok/s confirm), 294.3 tok/s general writing (`c1`), and 4,759 to 6,635 tok/s prefill from 4K to 350K tokens, served at 512K context with a 32K output budget and natural EOS.**
-**One 24 GB RTX 3090 with `gpu-unlock`: 22.2 GB VRAM used at 354K prompt tokens, vision included, 969.9 GB/s short-burst DRAM read (802 to 832 GB/s sustained SM streaming read).**
+**539.3 tok/s median decode on Hard-20, 390.0 tok/s sustained write median (355.9 to 435.8 tok/s; 448.9 tok/s confirm), 294.3 tok/s general writing (`c1`), and 4,656 to 6,635 tok/s prefill from 4K to 512K tokens, served at 512K context with a 32K output budget and natural EOS.**
+**One 24 GB RTX 3090 with `gpu-unlock`: 22,758 MiB (22.2 GiB) VRAM used at full 512K context (514,058 prompt tokens, vision included), 969.9 GB/s short-burst DRAM read (802 to 832 GB/s sustained SM streaming read).**
 
 Weights: **[huggingface.co/nexuslink/Swift-Qwen4-35B-A3B-IQ4_XS-Heretic-LoRA-3090](https://huggingface.co/nexuslink/Swift-Qwen4-35B-A3B-IQ4_XS-Heretic-LoRA-3090)**, a byte-identical mirror of every upstream file below. [scripts/download.sh](scripts/download.sh) downloads and SHA256-verifies them (`HF_MIRROR=0` pulls from the original repos instead).
 
@@ -32,9 +34,9 @@ Footprint, KV math, bandwidth audit and decode/prefill rooflines: [docs/THEORY.m
 
 Production settings for every row below: server `--ctx 524288` (512K), client `max_tokens` 32768 (32K) with natural EOS, `temperature 0.0`, pure DFlash2 drafter, one request at a time, exclusive GPU.
 
-**Decode and prefill by context depth.** One uncached prompt per depth (unique nonce, KV `reused=0` at every depth) ending in a ~400-word technical writing task, thinking off.
+**Prefill and write/decode by context depth (4K to 512K).** One uncached prompt per depth (unique nonce, KV `reused=0` at every depth) ending in a ~400-word technical writing task (plus 514K full-window run), thinking off.
 
-| Context | Prompt tokens | Prefill | TTFT | Decode | Output tokens | Accept/round | VRAM |
+| Context | Prompt tokens | Prefill | TTFT | Write / Decode | Output tokens | Accept/round | VRAM |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 4K | 4,255 | 6,332 tok/s | 0.67 s | 290.4 tok/s | 846 | 2.00 | 21,329 MiB |
 | 16K | 16,740 | 6,635 tok/s | 2.53 s | 245.3 tok/s | 761 | 1.57 | 21,350 MiB |
@@ -43,6 +45,7 @@ Production settings for every row below: server `--ctx 524288` (512K), client `m
 | 128K | 132,686 | 5,765 tok/s | 23.04 s | 232.5 tok/s | 708 | 1.54 | 21,754 MiB |
 | 256K | 265,343 | 5,139 tok/s | 51.69 s | 241.4 tok/s | 668 | 1.81 | 21,920 MiB |
 | 350K | 354,341 | 4,759 tok/s | 74.54 s | 228.0 tok/s | 768 | 1.76 | 22,221 MiB |
+| **512K** | **514,058** | **4,656 tok/s** | **110.52 s** | **247.0 tok/s** | **859** | **2.07** | **22,758 MiB** |
 
 **Write speeds (sustained long-form generation).**
 
@@ -84,5 +87,9 @@ SEPPIA_BIN=/path/to/seppia ./scripts/serve.sh
 ```
 
 The server listens on `127.0.0.1:18080` with an OpenAI-compatible API (model id `qwen4-35b-swift-heretic08`). Client configs for `omp`, `pi`, `opencode`, `codex`, `hermes` and Omarchy Local AI are in [configs/](configs/).
+
+## Support future builds
+
+I am looking for donations and sponsorships so I can keep diving deep into building and tuning open local AI setups, giving the community and everyday users real local performance and control back. Follow progress or reach out for sponsorships on X at [@_nexuslink](https://x.com/_nexuslink).
 
 Scripts and docs here are [Apache-2.0](LICENSE); the weights and binaries keep the licenses listed above.

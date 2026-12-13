@@ -5,7 +5,7 @@ Two parts, both at production settings (512K server context, 32K output budget,
 natural EOS, temperature 0.0, thinking off):
 
 1. c1 working decode: 6 standard single-turn prompts, one at a time.
-2. Uncached context-depth sweep: one unique prompt per depth (4K..350K tokens),
+2. Uncached context-depth sweep: one unique prompt per depth (4K..512K tokens),
    each starting with a fresh nonce so no KV prefix can be reused, followed by a
    real writing task so decode is measured on working output, not a short ACK.
 
@@ -53,7 +53,7 @@ WORDS = (
     "anchor velvet timber falcon canyon cobalt ember lattice cedar prism"
 ).split()
 
-DEFAULT_DEPTHS = "4K,16K,32K,64K,128K,256K,350000"
+DEFAULT_DEPTHS = "4K,16K,32K,64K,128K,256K,350000,508000"
 
 PERF_RE = re.compile(
     r"\[seppia:perf\].*?reuse=(\S+)\s+reused=(\d+)\s+prefilled=(\d+)\s+generated=(\d+)\s+"

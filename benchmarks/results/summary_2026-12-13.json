@@ -312,6 +312,18 @@
         "finish_reason": "stop",
         "accept_per_round": 1.76,
         "vram_mib": 22221
+      },
+      {
+        "context": "512K",
+        "prompt_tokens": 514058,
+        "reused": 0,
+        "prefill_tok_s": 4656.1,
+        "ttft_ms": 110522.21,
+        "decode_tok_s": 246.98,
+        "output_tokens": 859,
+        "finish_reason": "stop",
+        "accept_per_round": 2.07,
+        "vram_mib": 22758
       }
     ]
   },
