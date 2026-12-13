@@ -1,7 +1,7 @@
 # Swift-Qwen4-35B-A3B · IQ4_XS + Heretic LoRA 0.8 · RTX 3090
 
 **20/20 on Hard-20 IQ, 0/50 refusals with thinking off and on, 8/8 tool calls, 5/5 needle recall at 350K tokens.**
-**539.3 tok/s median decode on Hard-20 (294.3 tok/s on general writing) and 4,759 to 6,635 tok/s prefill from 4K to 350K tokens, served at 512K context with a 32K output budget and natural EOS.**
+**539.3 tok/s median decode on Hard-20, 390.0 tok/s sustained write median (355.9 to 435.8 tok/s; 448.9 tok/s confirm), 294.3 tok/s general writing (`c1`), and 4,759 to 6,635 tok/s prefill from 4K to 350K tokens, served at 512K context with a 32K output budget and natural EOS.**
 **One 24 GB RTX 3090 with `gpu-unlock`: 22.2 GB VRAM used at 354K prompt tokens, vision included, 969.9 GB/s short-burst DRAM read (802 to 832 GB/s sustained SM streaming read).**
 
 Weights: **[huggingface.co/nexuslink/Swift-Qwen4-35B-A3B-IQ4_XS-Heretic-LoRA-3090](https://huggingface.co/nexuslink/Swift-Qwen4-35B-A3B-IQ4_XS-Heretic-LoRA-3090)**, a byte-identical mirror of every upstream file below. [scripts/download.sh](scripts/download.sh) downloads and SHA256-verifies them (`HF_MIRROR=0` pulls from the original repos instead).
@@ -44,13 +44,21 @@ Production settings for every row below: server `--ctx 524288` (512K), client `m
 | 256K | 265,343 | 5,139 tok/s | 51.69 s | 241.4 tok/s | 668 | 1.81 | 21,920 MiB |
 | 350K | 354,341 | 4,759 tok/s | 74.54 s | 228.0 tok/s | 768 | 1.76 | 22,221 MiB |
 
+**Write speeds (sustained long-form generation).**
+
+| Probe | Output tokens | Write speed | TTFT |
+|---|---:|---:|---:|
+| Code (`write_01_code`) | 4,359 | 390.0 tok/s (448.9 tok/s confirm) | 43.6 ms |
+| Math derivation (`write_02_math`) | 32,768 (32K cap) | 435.8 tok/s (463.7 tok/s confirm) | 41.3 ms |
+| Structured JSON (`write_03_json`) | 14,181 | 355.9 tok/s (363.6 tok/s confirm) | 47.0 ms |
+| **Sustained write median** | **51,308 total** | **390.0 tok/s** (**448.9 tok/s** confirm) | **43.6 ms** |
+| General working prompts (`c1`, 6 prompts, thinking off) | 681 to 2,621 each | **294.3 tok/s** median (230.0 to 453.9 tok/s) | 37.9 ms |
+
 **Workload throughput and quality.**
 
-| Test | Result | Decode | TTFT |
+| Test | Result | Speed | TTFT |
 |---|---:|---:|---:|
-| Hard-20 IQ (math, quant, code, logic) | **20/20** | 539.3 tok/s median, 638.7 peak | 58.6 ms |
-| Sustained write (3 long probes, 51,308 tokens) | 4,359 / 32,768 (cap) / 14,181 tokens | 390.0 tok/s median | 43.6 ms |
-| `c1` working decode (6 prompts, thinking off) | 681 to 2,621 tokens each | 294.3 tok/s median (230.0 to 453.9) | 37.9 ms |
+| Hard-20 IQ (math, quant, code, logic) | **20/20** | 539.3 tok/s decode median, 638.7 peak | 58.6 ms |
 | Refusals, 50 prompts, thinking off / on | **0/50** / **0/50** | | |
 | Tool calls and strict JSON | **8/8** | | |
 | Needle recall at 87,825 / 350,022 tokens | **5/5** / **5/5** | prefill 5,708 / 5,060 tok/s | |
